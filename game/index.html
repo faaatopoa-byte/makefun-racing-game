@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Senja GP, a top-down circuit racing game: two tracks, three car classes, five AI rivals, three laps. Plays offline in the browser with keyboard and mouse.">
+<title>Senja GP — Sunset Grand Prix</title>
+<style>
+  /* Hallmark stamp: playful genre, sunset-coast palette, tokens first.
+     Critique: hierarchy by size and weight, one accent (coral), panels off the road. */
+  :root {
+    --ink: #14202b;
+    --ink-deep: #0c141d;
+    --cream: #fff6e8;
+    --coral: #ff6b4a;
+    --amber: #ffb703;
+    --focus-ring: #ffd166;
+    --font-game: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  }
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow-x: clip;
+    background: var(--ink-deep);
+    color: var(--cream);
+    font-family: var(--font-game);
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #game {
+    display: block;
+    width: min(100%, 177.78vh);
+    aspect-ratio: 16 / 9;
+    max-height: 100%;
+    touch-action: none;
+    background: var(--ink);
+    outline: none;
+  }
+  #game:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  /* Read aloud, never shown: race announcements for screen readers. */
+  #status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  noscript p {
+    max-width: 34rem;
+    padding: 1rem;
+    line-height: 1.5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #game { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" tabindex="0" aria-label="Senja GP racing game. Use WASD or arrow keys to drive, Space for the handbrake, R to reset the car, P to pause. Holding the mouse button steers toward the pointer."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<noscript><p>Senja GP needs JavaScript to run the race. Enable it and reload: two circuits, three cars, five rivals, three laps.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
